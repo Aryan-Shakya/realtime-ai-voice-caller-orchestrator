@@ -1,0 +1,27 @@
+# Environment & Secrets
+.env
+*.env
+.env.*
+!.env.example
+
+# Python Cache & Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Temporary Audio / Recording Files
+*.ulaw
+*.wav
+*.mpeg
+*.mp3
+
+# IDE & OS
+.VSCode/
+.idea/
+.DS_Store
+Thumbs.db

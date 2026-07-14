@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Voice Caller - Real-time Testing Dashboard</title>
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons for premium feel -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="glass-bg-container">
+    <div class="blur-blob blob-purple"></div>
+    <div class="blur-blob blob-blue"></div>
+  </div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <i data-lucide="phone-call" class="header-icon animate-pulse"></i>
+        <h1>AI Voice Caller <span>Testing Console</span></h1>
+      </div>
+      <p class="subtitle">Interact with your AI Voice assistants in real-time, completely free using WebRTC.</p>
+    </header>
+
+    <div class="grid-layout">
+      <!-- Configuration Panel -->
+      <section class="card glass-card config-section">
+        <div class="card-header">
+          <i data-lucide="sliders"></i>
+          <h2>Configuration</h2>
+        </div>
+        
+        <div class="form-group">
+          <label for="apiKey">Vapi Public Key</label>
+          <div class="input-wrapper">
+            <i data-lucide="key" class="input-icon"></i>
+            <input type="text" id="apiKey" placeholder="Enter Vapi Public Key" value="d93762c1-761e-4b9d-a4ed-9ce81a12344b">
+          </div>
+          <small class="help-text">Found in your Vapi dashboard settings.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="assistantId">Assistant ID</label>
+          <div class="input-wrapper">
+            <i data-lucide="user" class="input-icon"></i>
+            <input type="text" id="assistantId" placeholder="Enter Vapi Assistant ID (e.g. ast_...)">
+          </div>
+          <small class="help-text">Paste the Assistant ID from your Vapi dashboard, or toggle custom config below.</small>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion-trigger" id="customConfigTrigger">
+            <span>Or use Custom Assistant Config</span>
+            <i data-lucide="chevron-down" class="accordion-arrow"></i>
+          </button>
+          <div class="accordion-content" id="customConfigContent">
+            <div class="form-group">
+              <label for="customPrompt">System Prompt (AI Persona)</label>
+              <textarea id="customPrompt" rows="4" placeholder="e.g. You are an expert sales representative for Acme Corp. Keep your responses short and polite..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="voiceSelect">AI Voice</label>
+              <select id="voiceSelect">
+                <option value="11labs-rachel">ElevenLabs - Rachel (Warm / Friendly)</option>
+                <option value="11labs-drew">ElevenLabs - Drew (Professional)</option>
+                <option value="playht-will">PlayHT - Will (Natural)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connection / Voice Console -->
+      <section class="card glass-card console-section">
+        <div class="card-header">
+          <i data-lucide="activity"></i>
+          <h2>Call Console</h2>
+        </div>
+
+        <div class="console-body">
+          <div class="status-panel">
+            <div class="call-glow-ring" id="glowRing">
+              <div class="pulse-ring ring-1"></div>
+              <div class="pulse-ring ring-2"></div>
+              <div class="inner-circle">
+                <i data-lucide="mic" class="mic-icon" id="statusMicIcon"></i>
+              </div>
+            </div>
+            <div class="status-info">
+              <span class="status-badge badge-idle" id="statusBadge">Idle</span>
+              <p class="timer" id="callTimer">00:00</p>
+            </div>
+          </div>
+
+          <!-- Volume Indicators -->
+          <div class="volume-container">
+            <div class="volume-bar-wrapper">
+              <span class="vol-label">User Speak</span>
+              <div class="volume-bar-track">
+                <div class="volume-bar-fill" id="userVolumeBar"></div>
+              </div>
+            </div>
+            <div class="volume-bar-wrapper">
+              <span class="vol-label">AI Speak</span>
+              <div class="volume-bar-track">
+                <div class="volume-bar-fill" id="assistantVolumeBar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <button class="btn btn-primary" id="btnStartCall">
+              <i data-lucide="phone"></i>
+              <span>Start Session</span>
+            </button>
+            <button class="btn btn-danger hidden" id="btnStopCall">
+              <i data-lucide="phone-off"></i>
+              <span>End Session</span>
+            </button>
+            <button class="btn btn-secondary" id="btnMuteCall" disabled>
+              <i data-lucide="mic-off"></i>
+              <span>Mute Mic</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Event Logs -->
+      <section class="card glass-card logs-section">
+        <div class="card-header">
+          <i data-lucide="terminal"></i>
+          <h2>Real-time Logs</h2>
+          <button class="btn-clear-logs" id="btnClearLogs" title="Clear logs">
+            <i data-lucide="trash-2"></i>
+          </button>
+        </div>
+        <div class="logs-container" id="logsContainer">
+          <div class="log-entry log-system">Console initialized. Ready to call.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Voice Caller Dashboard &copy; 2026. Powered by Vapi.ai SDK.</p>
+  </footer>
+
+  <!-- Load Vapi SDK via UMD (exposes Vapi class globally) -->
+  <script src="https://cdn.jsdelivr.net/gh/balacodeio/Vapi-Web-UMD@latest/dist/latest/vapi-web-bundle.min.js"></script>
+  <!-- Main application logic -->
+  <script src="app.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
